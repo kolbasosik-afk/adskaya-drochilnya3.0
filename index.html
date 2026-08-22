@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Адская дрочильня — Dota 2 & Roblox Community</title>
+
+    <!-- Подключаем шрифты Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+           СБРОС И БАЗА (красно-оранжевая тема)
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-primary: #ff4500;   /* огненно-оранжевый */
+            --neon-secondary: #ff2200; /* ярко-красный */
+            --neon-glow: 0 0 20px rgba(255, 69, 0, 0.3), 0 0 60px rgba(255, 34, 0, 0.1);
+            --bg-dark: #0a0a0f;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-light: #e8e8f0;
+            --text-muted: #9898b0;
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ============================================================
+           КАНВАС ДЛЯ ЧАСТИЦ (звёзды + шестиугольники, оранжевые)
+           ============================================================ */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           ОБЩИЙ КОНТЕЙНЕР
+           ============================================================ */
+        .site-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           ХЕДЕР (Glassmorphism + фиксированный)
+           ============================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 12px 24px;
+            background: rgba(10, 10, 15, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .header.scrolled {
+            background: rgba(10, 10, 15, 0.92);
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(255, 69, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        .logo small {
+            font-size: 0.7rem;
+            -webkit-text-fill-color: var(--text-muted);
+            background: none;
+            margin-left: 6px;
+            font-weight: 400;
+        }
+
+        /* Навигация */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: color 0.3s, text-shadow 0.3s;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-primary);
+            transition: width 0.3s;
+            box-shadow: 0 0 12px var(--neon-primary);
+        }
+
+        .nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+        }
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav .cta-small {
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            color: #fff !important;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+        }
+        .nav .cta-small::after {
+            display: none;
+        }
+        .nav .cta-small:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 69, 0, 0.4);
+        }
+
+        /* Бургер для мобильных */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .burger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--text-light);
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================================
+           СЕКЦИЯ HERO
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1280px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Ссылки-кнопки игр */
+        .hero-game-link {
+            flex: 0 0 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 69, 0, 0.15));
+            transition: filter 0.4s;
+        }
+        .hero-game-link:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .hero-game-link:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .hero-game-link:hover {
+            filter: drop-shadow(0 0 60px rgba(255, 69, 0, 0.5));
+        }
+
+        .hero-game-link a {
+            display: block;
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px 12px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.1);
+            text-decoration: none;
+            background: rgba(255, 69, 0, 0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 69, 0, 0.2);
+        }
+
+        .hero-game-link a:hover {
+            transform: scale(1.08);
+            background: rgba(255, 69, 0, 0.15);
+            border-color: var(--neon-primary);
+            box-shadow: 0 0 50px rgba(255, 69, 0, 0.3);
+        }
+
+        .hero-game-link a .sub {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 4px;
+            text-transform: none;
+        }
+
+        /* Центральный контент Hero */
+        .hero-content {
+            flex: 1;
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--neon-primary);
+            background: rgba(255, 69, 0, 0.08);
+            padding: 4px 20px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 69, 0, 0.15);
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(2.6rem, 8vw, 5.2rem);
+            line-height: 1.05;
+            background: linear-gradient(135deg, #fff 20%, var(--neon-primary) 50%, var(--neon-secondary) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(255, 69, 0, 0.15);
+            margin-bottom: 16px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-content p strong {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Кнопка CTA с пульсацией */
+        .btn-cta {
+            display: inline-block;
+            padding: 16px 52px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.25), 0 0 60px rgba(255, 34, 0, 0.1);
+            position: relative;
+            animation: pulse-glow 2s ease-in-out infinite;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 50px rgba(255, 69, 0, 0.5), 0 0 100px rgba(255, 34, 0, 0.2);
+            animation-play-state: paused;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 69, 0, 0.25), 0 0 60px rgba(255, 34, 0, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 69, 0, 0.5), 0 0 100px rgba(255, 34, 0, 0.25);
+            }
+        }
+
+        /* ============================================================
+           АНИМАЦИЯ ПАРЕНИЯ
+           ============================================================ */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+
+        /* ============================================================
+           СЕКЦИЯ "О СЕРВЕРЕ" (3 КИТА)
+           ============================================================ */
+        .section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, var(--neon-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        /* Glass-карточка */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 36px 28px 28px;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .glass-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 0 40px rgba(255, 69, 0, 0.08), 0 12px 48px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 69, 0, 0.25);
+        }
+
+        .glass-card .icon {
+            font-size: 2.8rem;
+            color: var(--neon-primary);
+            margin-bottom: 16px;
+            display: inline-block;
+            text-shadow: 0 0 30px rgba(255, 69, 0, 0.2);
+        }
+
+        .glass-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .glass-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           СЕКЦИЯ СТАТИСТИКА (всё по нулям)
+           ============================================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.05);
+            border-color: rgba(255, 69, 0, 0.15);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+           СЕКЦИЯ ПРАВИЛА
+           ============================================================ */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .rule-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 22px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .rule-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.06);
+            border-color: rgba(255, 69, 0, 0.2);
+        }
+
+        .rule-card .num {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--neon-primary);
+            flex-shrink: 0;
+            width: 32px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+        }
+
+        .rule-card .rule-text {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .rule-card .rule-text small {
+            display: block;
+            color: var(--text-muted);
+            font-weight: 300;
+            font-size: 0.78rem;
+            margin-top: 2px;
+        }
+
+        /* ============================================================
+           ФУТЕР
+           ============================================================ */
+        .footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 24px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer .copy {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer .socials {
+            display: flex;
+            gap: 18px;
+        }
+
+        .footer .socials a {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            transition: color 0.3s, transform 0.3s, text-shadow 0.3s;
+        }
+
+        .footer .socials a:hover {
+            color: var(--neon-primary);
+            transform: translateY(-3px);
+            text-shadow: 0 0 30px rgba(255, 69, 0, 0.3);
+        }
+
+        .footer .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .footer .footer-logo span {
+            color: var(--neon-primary);
+        }
+
+        /* ============================================================
+           АДАПТИВ (Mobile First)
+           ============================================================ */
+
+        @media (max-width: 992px) {
+            .hero-inner {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-game-link {
+                flex: 0 0 auto;
+                flex-direction: row;
+                gap: 30px;
+                animation: none;
+            }
+            .hero-game-link a {
+                width: 120px;
+                padding: 16px 10px;
+                font-size: 1.3rem;
+            }
+            .hero-game-link:nth-child(1) {
+                order: 0;
+            }
+            .hero-game-link:nth-child(3) {
+                order: 2;
+            }
+            .hero-content {
+                order: 1;
+            }
+            .hero {
+                padding-top: 100px;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 10px 16px;
+            }
+            .logo {
+                font-size: 1rem;
+            }
+            .logo small {
+                display: none;
+            }
+
+            .nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: rgba(10, 10, 15, 0.96);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                padding: 40px 24px;
+                transition: right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+                border-left: 1px solid var(--glass-border);
+            }
+
+            .nav.open {
+                right: 0;
+            }
+
+            .nav a {
+                font-size: 1rem;
+            }
+
+            .nav .cta-small {
+                font-size: 0.9rem;
+                padding: 10px 28px;
+            }
+
+            .burger {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .hero-game-link a {
+                width: 100px;
+                padding: 14px 8px;
+                font-size: 1.1rem;
+            }
+            .hero-game-link {
+                gap: 16px;
+            }
+
+            .section {
+                padding: 50px 16px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .btn-cta {
+                padding: 14px 32px;
+                font-size: 0.9rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .stat-item {
+                padding: 18px 12px;
+            }
+            .hero-game-link a {
+                width: 80px;
+                padding: 10px 6px;
+                font-size: 0.95rem;
+                border-radius: 16px;
+            }
+            .hero-game-link a .sub {
+                font-size: 0.5rem;
+            }
+        }
+
+        /* ============================================================
+           ВСПОМОГАТЕЛЬНЫЕ КЛАССЫ ДЛЯ АНИМАЦИЙ
+           ============================================================ */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           НЕБОЛЬШОЙ СТИЛЬ ДЛЯ SCROLLBAR
+           ============================================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-primary);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+        }
+
+        /* ============================================================
+           ДОПОЛНИТЕЛЬНО: СВЕЧЕНИЕ ДЛЯ ЗАГОЛОВКОВ
+           ============================================================ */
+        .glow-text {
+            text-shadow: 0 0 40px rgba(255, 69, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    КАНВАС ДЛЯ ЧАСТИЦ (звёздное небо, оранжево-красное)
+    ============================================================ -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ============================================================
+    ОСНОВНОЙ КОНТЕЙНЕР
+    ============================================================ -->
+    <div class="site-wrapper">
+
+        <!-- ============================================================
+        ХЕДЕР
+        ============================================================ -->
+        <header class="header" id="header">
+            <div class="logo">
+                Адская дрочильня
+                <small>Dota 2 · Roblox</small>
+            </div>
+
+            <nav class="nav" id="nav">
+                <a href="#hero">Главная</a>
+                <a href="#about">О сервере</a>
+                <a href="#rules">Правила</a>
+                <!-- НОВАЯ ПОСТОЯННАЯ ССЫЛКА -->
+                <a href="https://discord.gg/5MNsKeHDnP" target="_blank" class="cta-small">
+                    <i class="fab fa-discord"></i> Присоединиться
+                </a>
+            </nav>
+
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <!-- ============================================================
+        HERO (с гиперссылками на Dota 2 и Roblox)
+        ============================================================ -->
+        <section class="hero" id="hero">
+            <div class="hero-inner">
+
+                <!-- Ссылка на Dota 2 (слева) -->
+                <div class="hero-game-link">
+                    <a href="https://www.dota2.com" target="_blank" rel="noopener noreferrer">
+                        Dota 2
+                        <span class="sub">Official Site</span>
+                    </a>
+                </div>
+
+                <!-- Центральный контент -->
+                <div class="hero-content">
+                    <div class="badge">
+                        <i class="fas fa-gamepad"></i> Dota 2 · Roblox
+                    </div>
+                    <h1>Адская дрочильня</h1>
+                    <p>
+                        <strong>Игровое братство</strong> для фанатов Dota 2 и Roblox.
+                        Рейды, турниры, общение и бесконечный хайп.
+                        Присоединяйся к нам на Discord!
+                    </p>
+                    <!-- НОВАЯ ПОСТОЯННАЯ ССЫЛКА -->
+                    <a href="https://discord.gg/5MNsKeHDnP" target="_blank" class="btn-cta">
+                        <i class="fab fa-discord"></i> Присоединиться
+                    </a>
+                </div>
+
+                <!-- Ссылка на Roblox (справа) -->
+                <div class="hero-game-link">
+                    <a href="https://www.roblox.com" target="_blank" rel="noopener noreferrer">
+                        Roblox
+                        <span class="sub">Official Site</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+        СЕКЦИЯ "О СЕРВЕРЕ"
+        ============================================================ -->
+        <section class="section" id="about">
+            <h2 class="section-title fade-up">О сервере</h2>
+            <p class="section-subtitle fade-up">
+                Три кита, на которых держится наше сообщество
+            </p>
+
+            <div class="cards-grid">
+                <!-- Кит 1: Активность -->
+                <div class="glass-card fade-up">
+                    <div class="icon"><i class="fas fa-fire"></i></div>
+                    <h3>Активность</h3>
+                    <p>
+                        Круглосуточное общение, голосовые каналы, стримы и
+                        ивенты. У нас никогда не бывает скучно.
+                    </p>
+                </div>
+
+                <!-- Кит 2: Рейды -->
+                <div class="glass-card fade-up">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h3>Рейды &amp; Турниры</h3>
+                    <p>
+                        Собираем пати для Dota 2, устраиваем турниры по Roblox
+                        и другие соревнования с призами.
+                    </p>
+                </div>
+
+                <!-- Кит 3: Поддержка -->
+                <div class="glass-card fade-up">
+                    <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Поддержка</h3>
+                    <p>
+                        Дружелюбные модераторы, помощь новичкам и уютная
+                        атмосфера без токсичности.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        СЕКЦИЯ СТАТИСТИКА (всё обнулено)
+        ============================================================ -->
+        <section class="section" id="stats">
+            <h2 class="section-title fade-up">Статистика</h2>
+            <p class="section-subtitle fade-up">
+                Цифры, которые говорят сами за себя
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-item fade-up">
+                    <span class="stat-number" data-count="0">0</span>
+                    <span class="stat-label"><i class="fas fa-user"></i> Участников</span>
+                </div>
+                <div class="stat-item fade-up">
+                    <span class="stat-number" data-count="0">0</span>
+                    <span class="stat-label"><i class="fas fa-circle"></i> Онлайн</span>
+                </div>
+                <div class="stat-item fade-up">
+                    <span class="stat-number" data-count="0">0</span>
+                    <span class="stat-label"><i class="fas fa-comment"></i> Сообщений</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        СЕКЦИЯ ПРАВИЛА
+        ============================================================ -->
+        <section class="section" id="rules">
+            <h2 class="section-title fade-up">Правила</h2>
+            <p class="section-subtitle fade-up">
+                Несколько простых правил, чтобы всем было комфортно
+            </p>
+
+            <div class="rules-grid">
+                <div class="rule-card fade-up">
+                    <span class="num">01</span>
+                    <div class="rule-text">
+                        Без токсичности
+                        <small>Уважай других участников, даже если они ошибаются</small>
+                    </div>
+                </div>
+                <div class="rule-card fade-up">
+                    <span class="num">02</span>
+                    <div class="rule-text">
+                        Играем честно
+                        <small>Читы и нечестная игра запрещены — бан навсегда</small>
+                    </div>
+                </div>
+                <div class="rule-card fade-up">
+                    <span class="num">03</span>
+                    <div class="rule-text">
+                        Активность приветствуется
+                        <small>Чем больше ты участвуешь, тем круче сообщество</small>
+                    </div>
+                </div>
+                <div class="rule-card fade-up">
+                    <span class="num">04</span>
+                    <div class="rule-text">
+                        Слушай модераторов
+                        <small>Они здесь, чтобы поддерживать порядок и уют</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        ФУТЕР
+        ============================================================ -->
+        <footer class="footer">
+            <div class="footer-logo">
+                Адская <span>дрочильня</span>
+            </div>
+
+            <div class="copy">
+                &copy; 2026 · Сделано с ❤️ для Dota 2 &amp; Roblox
+            </div>
+
+            <div class="socials">
+                <!-- НОВАЯ ПОСТОЯННАЯ ССЫЛКА -->
+                <a href="https://discord.gg/5MNsKeHDnP" target="_blank" aria-label="Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="#" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" aria-label="Twitch">
+                    <i class="fab fa-twitch"></i>
+                </a>
+                <a href="#" aria-label="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- /site-wrapper -->
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // 1. ЧАСТИЦЫ НА КАНВАСЕ (оранжево-красные)
+            // ============================================================
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            const PARTICLE_COUNT = 140;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.speedY = (Math.random() - 0.5) * 0.25;
+                    this.opacity = Math.random() * 0.6 + 0.2;
+                    this.isHex = Math.random() < 0.3;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.008;
+                    this.pulse = Math.random() * 100;
+                    this.pulseSpeed = 0.008 + Math.random() * 0.012;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.angle += this.rotSpeed;
+                    this.pulse += this.pulseSpeed;
+
+                    if (this.x < -10) this.x = width + 10;
+                    if (this.x > width + 10) this.x = -10;
+                    if (this.y < -10) this.y = height + 10;
+                    if (this.y > height + 10) this.y = -10;
+
+                    this.currentOpacity = this.opacity * (0.7 + 0.3 * Math.sin(this.pulse));
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.globalAlpha = this.currentOpacity;
+
+                    const s = this.size;
+                    const color = this.isHex ?
+                        `rgba(255, 34, 0, ${this.currentOpacity * 0.7})` :
+                        `rgba(255, 69, 0, ${this.currentOpacity * 0.8})`;
+
+                    ctx.fillStyle = color;
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 0.5;
+
+                    if (this.isHex) {
+                        ctx.beginPath();
+                        for (let i = 0; i < 6; i++) {
+                            const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+                            const px = Math.cos(a) * s * 2;
+                            const py = Math.sin(a) * s * 2;
+                            if (i === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    } else {
+                        const r = s * 2.2;
+                        ctx.beginPath();
+                        for (let i = 0; i < 8; i++) {
+                            const radius = i % 2 === 0 ? r : r * 0.45;
+                            const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+                            const px = Math.cos(a) * radius;
+                            const py = Math.sin(a) * radius;
+                            if (i === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                particles = [];
+                for (let i = 0; i < PARTICLE_COUNT; i++) {
+                    const p = new Particle();
+                    p.x = Math.random() * width;
+                    p.y = Math.random() * height;
+                    particles.push(p);
+                }
+            });
+
+            // ============================================================
+            // 2. БУРГЕР-МЕНЮ
+            // ============================================================
+            const burger = document.getElementById('burger');
+            const nav = document.getElementById('nav');
+
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('open');
+            });
+
+            nav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burger.classList.remove('active');
+                    nav.classList.remove('open');
+                });
+            });
+
+            // ============================================================
+            // 3. ХЕДЕР: ЭФФЕКТ ПРИ СКРОЛЛЕ
+            // ============================================================
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // ============================================================
+            // 4. INTERSECTION OBSERVER — ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ
+            // ============================================================
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            fadeElements.forEach(el => observer.observe(el));
+
+            const cardElements = document.querySelectorAll('.glass-card, .rule-card');
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+            cardElements.forEach(el => cardObserver.observe(el));
+
+            // ============================================================
+            // 5. СЧЁТЧИКИ (всегда 0)
+            // ============================================================
+
+            // ============================================================
+            // 6. ПЛАВНЫЙ СКРОЛЛ
+            // ============================================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const offset = 80;
+                        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ============================================================
+            // 7. ПАРАЛЛАКС ДЛЯ ССЫЛОК
+            // ============================================================
+            const gameLinks = document.querySelectorAll('.hero-game-link');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 2;
+                const y = (e.clientY / window.innerHeight - 0.5) * 2;
+                gameLinks.forEach((link, index) => {
+                    const factor = index === 0 ? -0.6 : (index === 1 ? 0.6 : 0);
+                    const translateX = factor * 8 + x * 6;
+                    const translateY = y * 4;
+                    link.style.transform = `translate(${translateX}px, ${translateY}px)`;
+                });
+            });
+            document.addEventListener('mouseleave', () => {
+                gameLinks.forEach(link => {
+                    link.style.transform = 'translate(0, 0)';
+                });
+            });
+
+            console.log('🔥 Адская дрочильня — ссылка обновлена на постоянную!');
+        })();
+    </script>
+
+</body>
+</html>
